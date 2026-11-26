@@ -55,9 +55,9 @@ lazy val frontend = (project in file("frontend"))
   )
   .settings(
     jsTool := JSToolConfig(
-      installPackagesCommand = ScalaJsCli.Cmd("npm install --prefix frontend", "added\\\s\\\d+\\\spackage".r),
+      installPackagesCommand = ScalaJsCli.Cmd.npm.install.withArgs("--prefix", "frontend").matching("added\\\s\\\d+\\\spackage".r),
       dev = DevConfig(
-        command = ScalaJsCli.Cmd("npm run dev --prefix frontend", "VITE.*ready".r),
+        command = ScalaJsCli.Cmd.npm.dev.withArgs("--prefix", "frontend").matching("VITE.*ready".r),
         startupMessage = """|Starting development environment:
                             | - Scala.js compiler: Starting in watch mode
                             | - Vite dev server: Starting""".stripMargin,
@@ -66,7 +66,7 @@ lazy val frontend = (project in file("frontend"))
                              |Press Ctrl+C to stop""".stripMargin
       ),
       build = BuildConfig(
-        command = ScalaJsCli.Cmd("npm run --prefix frontend build", "built in d+".r),
+        command = ScalaJsCli.Cmd.npm.build.withArgs("--prefix", "frontend").matching("built in d+".r),
         startupMessage = "Bundling web app",
         successMessage = "Done"
       )

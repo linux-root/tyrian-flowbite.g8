@@ -52,9 +52,9 @@ lazy val root = (project in file("."))
     }
   ).settings(
     jsTool := JSToolConfig(
-      installPackagesCommand = ScalaJsCli.Cmd("npm install", "found\\\s\\\d+\\\svulnerabilities".r),
+      installPackagesCommand = ScalaJsCli.Cmd.npm.install.matching("found\\\s\\\d+\\\svulnerabilities".r),
       dev = DevConfig(
-        command = ScalaJsCli.Cmd("npm run dev", "ready in".r),
+        command = ScalaJsCli.Cmd.npm.dev.matching("ready in".r),
         startupMessage = """|Starting development environment:
                             | - Scala.js compiler: Starting in watch mode
                             | - Vite dev server""".stripMargin,
@@ -63,7 +63,7 @@ lazy val root = (project in file("."))
                             |Press Ctrl+C to stop""".stripMargin
       ),
       build = BuildConfig(
-        command = ScalaJsCli.Cmd("npm run build", ".built in.".r),
+        command = ScalaJsCli.Cmd.npm.build.matching(".built in.".r),
         startupMessage = "Building production JavaScript bundle",
         successMessage = "Web app is available at directory 'dist'"
       )
